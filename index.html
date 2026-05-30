@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with theme toggle -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-cloud-sun"></i> Weather Dashboard
+                </h1>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content area -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Enter city name..."
+                        aria-label="Search for a city"
+                    >
+                    <button class="search-btn" id="searchBtn" aria-label="Search">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button class="location-btn" id="locationBtn" aria-label="Get current location weather">
+                        <i class="fas fa-location-dot"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Current Weather Section -->
+            <section class="weather-section" id="weatherSection" style="display: none;">
+                <div class="current-weather-card">
+                    <!-- Loading spinner -->
+                    <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading weather data...</p>
+                    </div>
+
+                    <!-- Weather content (hidden during loading) -->
+                    <div class="weather-content" id="weatherContent" style="display: none;">
+                        <!-- Header with city and date -->
+                        <div class="weather-header">
+                            <div>
+                                <h2 class="city-name" id="cityName"></h2>
+                                <p class="current-date" id="currentDate"></p>
+                                <p class="current-time" id="currentTime"></p>
+                            </div>
+                            <div class="weather-icon-large">
+                                <img id="weatherIcon" src="" alt="Weather condition">
+                            </div>
+                        </div>
+
+                        <!-- Temperature display -->
+                        <div class="temperature-display">
+                            <div class="temp-main">
+                                <span class="temperature" id="temperature">--°C</span>
+                            </div>
+                            <p class="weather-description" id="weatherDescription"></p>
+                            <p class="feels-like" id="feelsLike">Feels like: --°C</p>
+                        </div>
+
+                        <!-- Weather details grid -->
+                        <div class="weather-details">
+                            <div class="detail-card">
+                                <i class="fas fa-droplets"></i>
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity">--%</span>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-wind"></i>
+                                <span class="detail-label">Wind Speed</span>
+                                <span class="detail-value" id="windSpeed">-- m/s</span>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-temperature-low"></i>
+                                <span class="detail-label">Min Temp</span>
+                                <span class="detail-value" id="minTemp">--°C</span>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-temperature-high"></i>
+                                <span class="detail-label">Max Temp</span>
+                                <span class="detail-value" id="maxTemp">--°C</span>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-sunrise"></i>
+                                <span class="detail-label">Sunrise</span>
+                                <span class="detail-value" id="sunrise">--:--</span>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-sunset"></i>
+                                <span class="detail-label">Sunset</span>
+                                <span class="detail-value" id="sunset">--:--</span>
+                            </div>
+                        </div>
+
+                        <!-- Pressure and Visibility -->
+                        <div class="additional-info">
+                            <div class="info-item">
+                                <span class="info-label">Pressure:</span>
+                                <span class="info-value" id="pressure">-- hPa</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Visibility:</span>
+                                <span class="info-value" id="visibility">-- km</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Day Forecast Section -->
+                <div class="forecast-section">
+                    <h3>5-Day Forecast</h3>
+                    <div class="forecast-container" id="forecastContainer"></div>
+                </div>
+            </section>
+
+            <!-- Error Message Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p id="errorText"></p>
+                </div>
+            </section>
+
+            <!-- Initial message (when no search performed) -->
+            <section class="initial-message" id="initialMessage">
+                <div class="message-box">
+                    <i class="fas fa-search"></i>
+                    <h2>Welcome to Weather Dashboard</h2>
+                    <p>Search for a city or use your current location to get started</p>
+                </div>
+            </section>
+
+            <!-- Search History Section -->
+            <section class="history-section" id="historySection">
+                <h3>Recent Searches</h3>
+                <div class="history-container" id="historyContainer"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Weather Dashboard &copy; 2026 | Powered by OpenWeatherMap API</p>
+            <p class="api-note">
+                To use this app, add your free OpenWeatherMap API key in <code>script.js</code>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
